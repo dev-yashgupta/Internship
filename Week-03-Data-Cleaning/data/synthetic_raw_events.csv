@@ -1,0 +1,21 @@
+event_time,event_type,product_id,category_id,category_code,brand,price,user_id,user_session
+2019-10-01 10:00:00 UTC,view,1001,10,skincare.face,BrandA,15.50,501,sess-a
+2019-10-01 10:02:00 UTC,cart,1001,10,skincare.face,BrandA,15.50,501,sess-a
+2019-10-01 10:05:00 UTC,purchase,1001,10,skincare.face,BrandA,15.50,501,sess-a
+2019-10-02 11:00:00 UTC,view,1002,10,skincare.face,,22.00,502,sess-b
+2019-10-02 11:03:00 UTC,add_to_cart,1002,10,skincare.face,,22.00,502,sess-b
+2019-10-02 11:05:00 UTC,purchase,1002,10,skincare.face,,22.00,502,sess-b
+2019-10-03 09:00:00 UTC,VIEW,1003,11, skincare.body ,BrandB,18.75,503,sess-c
+not-a-date,view,1004,11,skincare.body,BrandB,12.00,504,sess-d
+2019-10-04 12:00:00 UTC,unknown_click,1005,12,skincare.hair,BrandC,9.99,505,sess-e
+2019-10-04 12:10:00 UTC,purchase,1006,12,skincare.hair,BrandC,-4.00,505,sess-e
+2019-10-05 13:00:00 UTC,view,1007,13,,BrandD,0,506,sess-f
+2019-10-05 13:10:00 UTC,purchase,1007,13,,BrandD,0,506,sess-f
+2019-10-06 14:00:00 UTC,cart,1008,14,skincare.face,BrandE,9999.00,507,sess-g
+2019-10-06 14:05:00 UTC,purchase,1008,14,skincare.face,BrandE,9999.00,507,sess-g
+2019-10-07 15:00:00 UTC,view,1009,15,skincare.face,BrandF,8.50,,sess-h
+2019-10-07 15:05:00 UTC,purchase,,15,skincare.face,BrandF,8.50,508,sess-i
+2019-10-08 16:00:00 UTC,purchase,1010,16,skincare.face,BrandG,not_available,509,sess-j
+2019-10-09 17:00:00 UTC,remove_from_cart,1011,17,skincare.body,BrandH,11.25,510,sess-k
+2019-10-09 17:00:00 UTC,remove_from_cart,1011,17,skincare.body,BrandH,11.25,510,sess-k
+2019-10-10 18:00:00 UTC, view ,1012,18,skincare.face, BrandI ,16.00,511,sess-l
