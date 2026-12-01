@@ -1,0 +1,15 @@
+flowchart TD
+    A[Source file and provenance] --> B[Schema and required-column validation]
+    B --> C[Preserve raw values and source row number]
+    C --> D[Normalize text labels and identifiers]
+    D --> E[Parse UTC timestamp and numeric price]
+    E --> F{Core event row valid?}
+    F -- No --> G[Quarantine with explicit reason]
+    F -- Yes --> H[Retain event row]
+    H --> I[Flag missing user/session and invalid price]
+    I --> J[Flag price outliers; do not auto-delete]
+    G --> K[Quality metrics and audit report]
+    J --> K
+    K --> L[Clean events, quarantine file, JSON report]
+    L --> M[Review schema, leakage and quality gates]
+    M --> N[Approved for EDA and future label construction]
