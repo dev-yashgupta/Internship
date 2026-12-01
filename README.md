@@ -1,68 +1,59 @@
 # Data Science with Python Analyst Internship
 
-This repository organizes the weekly tasks, research, and practical work completed during the Data Science with Python Analyst Internship.
+This repository organizes the weekly tasks, research, technical implementation and deliverables completed during the Data Science with Python Analyst Internship.
 
-## Repository Structure
-
-```
-Internship/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── Week-01-Beauty-Wellness/
-│   ├── README.md
-│   ├── report/
-│   ├── data/
-│   ├── notebooks/
-│   └── references/
-└── Week-02-Data-Sourcing/
-    ├── README.md
-    ├── report/
-    ├── data/
-    ├── notebooks/
-    └── references/
-```
-
-## Weekly Tasks
+## Weekly Progress
 
 | Week | Task | Status |
 |---|---|---|
-| Week 1 | Data Science Orientation & Problem Definition in Beauty & Wellness | Project proposal and analysis plan documented |
-| Week 2 | Data Identification, Sourcing Strategy & Initial Analysis Planning | Sourcing report prepared; source matrix, manifest, data dictionary and EDA plan documented |
+| Week 1 | Data Science Orientation & Problem Definition in Beauty & Wellness | Business problem and research proposal prepared |
+| Week 2 | Data Identification, Sourcing Strategy & Initial Analysis Planning | Source strategy, source log, data dictionary and EDA plan prepared |
+| Week 3 | Data Cleaning and Preprocessing Pipeline Development | Report, runnable cleaning code, synthetic fixture, output audit and tests prepared |
 
-## Week 1 Project
+## Project Theme
 
-**Title:** Predicting Repeat Purchases in Online Skincare Retail
+**Predicting Repeat Purchases in Online Skincare Retail**
 
-**Domain:** Beauty & Wellness / E-commerce Analytics
+The project explores how customer transaction and behavioural event data can support repeat-purchase analysis and customer-retention planning.
 
-**Objective:** Define a business problem and propose a data science workflow to identify customers likely to make repeat purchases.
+## Weekly Project Folders
 
-See [Week 1 project documentation](Week-01-Beauty-Wellness/README.md).
+- [Week 1 — Business problem definition](Week-01-Beauty-Wellness/README.md)
+- [Week 2 — Data sourcing strategy](Week-02-Data-Sourcing/README.md)
+- [Week 3 — Data cleaning and preprocessing](Week-03-Data-Cleaning/README.md)
 
-## Week 2 Project
+## Week 3 Technical Implementation
 
-Week 2 continues the same repeat-purchase problem and evaluates publicly discoverable data sources. The preferred candidate is REES46 Cosmetics Shop behavioural-event data, subject to verification of its current download, actual schema, stable user identifier, category coverage and use terms. UCI Online Retail II is documented only as a methodological fallback because it describes a UK giftware retailer rather than a beauty/skincare store.
+The Week 3 folder includes a Python cleaning pipeline that:
+- Validates required columns and preserves source row references.
+- Normalizes event labels and identifiers.
+- Parses timestamps as UTC and numeric prices.
+- Quarantines exact duplicates, invalid timestamps, unsupported event types and missing product IDs with explicit reasons.
+- Retains rows with missing customer IDs for event-level use while marking them ineligible for customer-level modeling.
+- Flags invalid prices, zero values and price outliers without indiscriminate row deletion.
+- Produces clean event rows, quarantined rows and a JSON quality audit.
 
-See [Week 2 sourcing strategy](Week-02-Data-Sourcing/README.md).
+The synthetic fixture is invented demonstration material only. It is not the real REES46 dataset and must not be described as actual customer data. No real-data quality metrics or model results are claimed.
 
-## Tools and Technologies (planned)
+## Tools and Technologies
 
-- Python
-- Pandas and NumPy
-- Matplotlib and Seaborn
-- Scikit-learn
-- Jupyter Notebook
+- Python, Pandas and NumPy
+- Matplotlib and Scikit-learn
+- Jupyter Notebook (planned for subsequent analysis)
+- Pytest
+- Git and GitHub
 
-Install the planned dependencies with:
+Install repository-level dependencies using:
 
 ```bash
 pip install -r requirements.txt
 ```
 
+Week 3 also has its own `requirements.txt` for the cleaning pipeline and its tests.
+
 ## Data and Privacy
 
-Only use datasets that are public, properly licensed, or otherwise authorized for the project. Do not commit personal customer information, credentials, API keys, or confidential internship data. Local raw datasets are excluded by the repository's `.gitignore`.
+Use only public/licensed or otherwise authorized datasets. Keep raw personal or restricted data, API keys, credentials and confidential internship information out of Git. The root `.gitignore` excludes common local data and secret files.
 
 ## Author
 
