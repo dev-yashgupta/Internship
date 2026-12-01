@@ -1,9 +1,4 @@
-"""Leakage-aware cleaning pipeline for REES46-style cosmetics event CSVs.
-
-This implementation expects the event schema documented in the Week 2 plan.
-It keeps raw files untouched, quarantines structurally unusable records, and
-flags suspicious numeric values instead of silently deleting them.
-"""
+"""Leakage-aware cleaning pipeline for REES46-style cosmetics event CSVs."""
 from __future__ import annotations
 
 import argparse
@@ -14,10 +9,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-REQUIRED_COLUMNS = [
-    "event_time", "event_type", "product_id", "price", "user_id", "user_session"
-]
-OPTIONAL_COLUMNS = ["category_id", "category_code", "brand"]
+REQUIRED_COLUMNS = ["event_time", "event_type", "product_id", "price", "user_id", "user_session"]
 ALLOWED_EVENTS = {"view", "cart", "remove_from_cart", "purchase"}
 EVENT_ALIASES = {
     "add_to_cart": "cart",
@@ -53,11 +45,11 @@ def clean_events(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[st
         raise ValueError(f"Missing required source columns: {missing_columns}")
 
     df = raw.copy()
-    original_columns = list(df.columns)
-    exact_duplicates = df.duplicated(subset=original_columns, keep="first")
+    source_columns = list(df.columns)
+    exact_duplicates = df.duplicated(subset=source_columns, keep="first")
     df.insert(0, "source_row_number", np.arange(1, len(df) + 1))
 
-    # Preserve source text before any normalization or parsing.
+    # Keep source representations for traceability before normalization.
     df["event_time_source_value"] = df["event_time"].astype("string")
     df["event_type_source_value"] = df["event_type"].astype("string")
 
@@ -74,7 +66,6 @@ def clean_events(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[st
     df["price"] = pd.to_numeric(df["price"], errors="coerce")
     df["price"] = df["price"].replace([np.inf, -np.inf], np.nan)
 
-    # Optional categorical fields receive explicit values rather than silent row loss.
     for column, fallback in [
         ("brand", "unknown"),
         ("category_code", "unclassified"),
@@ -108,14 +99,12 @@ def clean_events(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[st
     quarantined = df.loc[quarantine_mask].copy()
     clean = df.loc[~quarantine_mask].copy()
 
-    # Keep event rows when price is unusable; flag the issue for later analysis.
+    # Preserve event-level rows with defective prices; flag them for review.
     clean["price_invalid"] = clean["price"].isna() | (clean["price"] < 0)
     clean.loc[clean["price"] < 0, "price"] = np.nan
     clean["price_zero"] = clean["price"].eq(0).fillna(False)
     clean["customer_eligible"] = clean["user_id"].notna() & clean["user_id"].ne("")
-    clean["session_eligible"] = (
-        clean["user_session"].notna() & clean["user_session"].ne("")
-    )
+    clean["session_eligible"] = clean["user_session"].notna() & clean["user_session"].ne("")
 
     valid_prices = clean.loc[clean["price"].notna() & (clean["price"] >= 0), "price"]
     if len(valid_prices) >= 4:
@@ -126,11 +115,7 @@ def clean_events(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[st
         clean["price_outlier_flag"] = clean["price"].notna() & (
             (clean["price"] < lower) | (clean["price"] > upper)
         )
-        outlier_rule = {
-            "method": "1.5*IQR diagnostic",
-            "lower_bound": lower,
-            "upper_bound": upper,
-        }
+        outlier_rule = {"method": "1.5*IQR diagnostic", "lower_bound": lower, "upper_bound": upper}
     else:
         clean["price_outlier_flag"] = False
         outlier_rule = {"method": "not calculated: fewer than 4 valid prices"}
@@ -154,9 +139,7 @@ def clean_events(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[st
             for key, value in clean["event_type"].value_counts(dropna=False).items()
         },
         "optional_brand_unknown_rows": int(clean["brand"].eq("unknown").sum()),
-        "optional_category_unclassified_rows": int(
-            clean["category_code"].eq("unclassified").sum()
-        ),
+        "optional_category_unclassified_rows": int(clean["category_code"].eq("unclassified").sum()),
         "notes": [
             "Synthetic demonstration metrics are not real dataset findings.",
             "Missing user IDs remain available for event-level analysis but are ineligible for customer-level prediction.",
@@ -167,28 +150,37 @@ def clean_events(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[st
     return clean, quarantined, metrics
 
 
-def run_pipeline(input_path: str | Path, output_dir: str | Path) -> dict[str, Any]:
-    """Run cleaning and write retained rows, quarantine rows and a JSON audit."""
+def run_pipeline(
+    input_path: str | Path,
+    output_dir: str | Path,
+    synthetic_demo: bool = False,
+) -> dict[str, Any]:
+    """Run cleaning and save outputs plus a clearly labelled quality report."""
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     raw = load_events(input_path)
-    clean, quarantine, metrics = clean_events(raw)
+    clean, quarantined, metrics = clean_events(raw)
+    metrics["dataset_status"] = "synthetic_demo" if synthetic_demo else "source_data_not_labelled_synthetic"
 
     clean.to_csv(output / "cleaned_events.csv", index=False)
-    quarantine.to_csv(output / "quarantined_events.csv", index=False)
+    quarantined.to_csv(output / "quarantined_events.csv", index=False)
     with (output / "quality_report.json").open("w", encoding="utf-8") as handle:
         json.dump(metrics, handle, indent=2, ensure_ascii=False)
     return metrics
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Clean REES46-style cosmetics event CSVs"
-    )
-    parser.add_argument("--input", required=True, help="Path to approved raw CSV")
+    parser = argparse.ArgumentParser(description="Clean REES46-style cosmetics event CSVs")
+    parser.add_argument("--input", required=True, help="Path to source CSV")
     parser.add_argument("--output-dir", default="outputs", help="Output directory")
+    parser.add_argument(
+        "--synthetic-demo",
+        action="store_true",
+        help="Label the input as an invented demonstration fixture",
+    )
     args = parser.parse_args()
-    print(json.dumps(run_pipeline(args.input, args.output_dir), indent=2))
+    result = run_pipeline(args.input, args.output_dir, synthetic_demo=args.synthetic_demo)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
