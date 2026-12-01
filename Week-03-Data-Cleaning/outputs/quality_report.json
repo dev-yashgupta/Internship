@@ -1,0 +1,35 @@
+{
+  "dataset_status": "synthetic_demo",
+  "raw_rows": 20,
+  "exact_duplicate_rows_quarantined": 1,
+  "quarantined_rows": 4,
+  "clean_event_rows": 16,
+  "invalid_timestamp_rows": 1,
+  "invalid_event_type_rows": 1,
+  "missing_product_id_rows": 1,
+  "customer_ineligible_rows_retained": 1,
+  "session_ineligible_rows_retained": 0,
+  "invalid_or_missing_price_rows_retained_with_flag": 2,
+  "zero_price_rows_retained_with_flag": 2,
+  "price_outlier_rows_flagged_not_removed": 2,
+  "price_outlier_rule": {
+    "method": "1.5*IQR diagnostic",
+    "lower_bound": 0,
+    "upper_bound": 36.53125
+  },
+  "event_type_counts_after_cleaning": {
+    "view": 6,
+    "purchase": 6,
+    "cart": 3,
+    "remove_from_cart": 1
+  },
+  "optional_brand_unknown_rows": 3,
+  "optional_category_unclassified_rows": 2,
+  "notes": [
+    "Invented synthetic demonstration only; these are not real REES46 or customer observations.",
+    "Raw input should remain unchanged; transformed outputs are separate.",
+    "Missing user IDs remain available for event-level analysis but are ineligible for customer-level prediction.",
+    "Price outliers are flagged, not automatically deleted.",
+    "A session can contain multiple purchase item events; do not equate purchase rows with order count without validating source semantics."
+  ]
+}
