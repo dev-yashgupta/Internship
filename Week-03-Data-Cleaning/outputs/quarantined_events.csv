@@ -1,0 +1,5 @@
+source_row_number,event_time,event_type,product_id,category_id,category_code,brand,price,user_id,user_session,event_time_source_value,event_type_source_value,price_raw,quarantine_reason
+8,,view,1004,11,skincare.body,BrandB,12.0,504,sess-d,not-a-date,view,12.00,invalid_or_missing_event_time
+9,2019-10-04 12:00:00+00:00,unknown_click,1005,12,skincare.hair,BrandC,9.99,505,sess-e,2019-10-04 12:00:00 UTC,unknown_click,9.99,unsupported_or_missing_event_type
+16,2019-10-07 15:05:00+00:00,purchase,,15,skincare.face,BrandF,8.5,508,sess-i,2019-10-07 15:05:00 UTC,purchase,8.50,missing_product_id
+19,2019-10-09 17:00:00+00:00,remove_from_cart,1011,17,skincare.body,BrandH,11.25,510,sess-k,2019-10-09 17:00:00 UTC,remove_from_cart,11.25,exact_duplicate
