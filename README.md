@@ -9,6 +9,7 @@ This repository organizes the weekly tasks, research, technical implementation a
 | Week 1 | Data Science Orientation & Problem Definition in Beauty & Wellness | Business problem and research proposal prepared |
 | Week 2 | Data Identification, Sourcing Strategy & Initial Analysis Planning | Source strategy, source log, data dictionary and EDA plan prepared |
 | Week 3 | Data Cleaning and Preprocessing Pipeline Development | Report, runnable cleaning code, synthetic fixture, output audit and tests prepared |
+| Week 4 | Exploratory Data Analysis & Feature Engineering | EDA workflow, notebook plan and reusable customer feature builder prepared |
 
 ## Project Theme
 
@@ -21,6 +22,7 @@ The project explores how customer transaction and behavioural event data can sup
 - [Week 1 — Business problem definition](Week-01-Beauty-Wellness/README.md)
 - [Week 2 — Data sourcing strategy](Week-02-Data-Sourcing/README.md)
 - [Week 3 — Data cleaning and preprocessing](Week-03-Data-Cleaning/README.md)
+- [Week 4 — EDA and feature engineering](Week-04-EDA-Feature-Engineering/README.md)
 
 ## Week 3 Technical Implementation
 
