@@ -1,0 +1,9 @@
+flowchart TD
+    A[Audit label and customer grain] --> B[Check leakage and outcome maturity]
+    B --> C[Chronological train, validation and test]
+    C --> D[Compare baseline and candidate models]
+    D --> E[Select validation metric and threshold]
+    E --> F[Evaluate untouched holdout]
+    F --> G[Check calibration, drift and subgroups]
+    G --> H[Run randomized campaign holdout]
+    H --> I[Report incremental business impact]
