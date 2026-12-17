@@ -11,6 +11,7 @@ This repository organizes the weekly tasks, research, technical implementation a
 | Week 3 | Data Cleaning and Preprocessing Pipeline Development | Report, runnable cleaning code, synthetic fixture, output audit and tests prepared |
 | Week 4 | Exploratory Data Analysis & Feature Engineering | EDA workflow, notebook plan and reusable customer feature builder prepared |
 | Week 5 | Predictive Modeling and Algorithm Selection | Baseline classifier comparison, leakage-aware validation protocol, synthetic demo and tests prepared |
+| Week 6 | Model Evaluation, Reporting & Business Impact Communication | Synthetic holdout comparison, stakeholder scorecard, business impact scenario, evaluation protocol and tests prepared |
 
 ## Project Theme
 
@@ -25,6 +26,7 @@ The project explores how customer transaction and behavioural event data can sup
 - [Week 3 — Data cleaning and preprocessing](Week-03-Data-Cleaning/README.md)
 - [Week 4 — EDA and feature engineering](Week-04-EDA-Feature-Engineering/README.md)
 - [Week 5 — Predictive modeling and algorithm selection](Week-05-Predictive-Modeling/README.md)
+- [Week 6 — Model evaluation and business impact](Week-06-Model-Evaluation/README.md)
 
 ## Week 3 Technical Implementation
 
